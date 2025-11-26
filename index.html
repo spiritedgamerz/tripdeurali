@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>E-Ticket Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1 class="app-title">E‑Ticket Generator</h1>
+      </header>
+
+      <main class="app-main">
+        <section class="form-section">
+          <h2>Ticket Details</h2>
+          <form id="ticket-form">
+            <div class="form-block">
+              <h3>Passenger & Booking</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="passenger-name">Passenger Name</label>
+                  <input id="passenger-name" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="ticket-number">eTicket Number</label>
+                  <input id="ticket-number" type="text" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reservation-no">Reservation No.</label>
+                  <input id="reservation-no" type="text" />
+                </div>
+                <div class="field">
+                  <label for="ticket-issued-date">Ticket Issued Date</label>
+                  <input id="ticket-issued-date" type="text" placeholder="e.g. Tue, Nov 25, 2025" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="airlines-conf-no">Airlines Conf No.</label>
+                  <input id="airlines-conf-no" type="text" />
+                </div>
+                <div class="field">
+                  <label for="status">Status</label>
+                  <input id="status" type="text" placeholder="Confirmed" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>Trip Summary</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="trip-type">Trip Type</label>
+                  <input id="trip-type" type="text" placeholder="Round Trip / One Way" />
+                </div>
+                <div class="field">
+                  <label for="route-out">Route (KTM-XXX)</label>
+                  <input id="route-out" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="segment-title">Segment Title (KTM-XXX)</label>
+                  <input
+                    id="segment-title"
+                    type="text"
+                    placeholder=""
+                  />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="outbound-date">Outbound Date</label>
+                  <input id="outbound-date" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="inbound-date">Return Date</label>
+                  <input id="inbound-date" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="pax">Passengers</label>
+                  <input id="pax" type="text" placeholder="1 ADT" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block" id="segment1-block">
+              <h3>Flight Segment 1</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f1-airline">Airline</label>
+                  <input id="f1-airline" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f1-flight-no">Flight No.</label>
+                  <input id="f1-flight-no" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f1-operated-by">Operated By</label>
+                <input id="f1-operated-by" type="text" placeholder="" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f1-from-airport">From Airport</label>
+                  <input id="f1-from-airport" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f1-to-airport">To Airport</label>
+                  <input id="f1-to-airport" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f1-from-datetime">From Date & Time</label>
+                  <input id="f1-from-datetime" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f1-to-datetime">To Date & Time</label>
+                  <input id="f1-to-datetime" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f1-from-terminal">From Terminal</label>
+                  <input id="f1-from-terminal" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f1-to-terminal">To Terminal</label>
+                  <input id="f1-to-terminal" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f1-duration">Duration</label>
+                <input id="f1-duration" type="text" placeholder="0" />
+              </div>
+            </div>
+
+            <div class="form-block" id="conn1-block">
+              <h3>Connection 1</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="conn1-time">Connection Time</label>
+                  <input id="conn1-time" type="text" placeholder="" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block" id="segment2-block">
+              <h3>Flight Segment 2</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f2-airline">Airline</label>
+                  <input id="f2-airline" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f2-flight-no">Flight No.</label>
+                  <input id="f2-flight-no" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f2-operated-by">Operated By</label>
+                <input id="f2-operated-by" type="text" placeholder="" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f2-from-airport">From Airport</label>
+                  <input id="f2-from-airport" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f2-to-airport">To Airport</label>
+                  <input id="f2-to-airport" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f2-from-datetime">From Date & Time</label>
+                  <input id="f2-from-datetime" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f2-to-datetime">To Date & Time</label>
+                  <input id="f2-to-datetime" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f2-from-terminal">From Terminal</label>
+                  <input id="f2-from-terminal" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f2-to-terminal">To Terminal</label>
+                  <input id="f2-to-terminal" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f2-duration">Duration</label>
+                <input id="f2-duration" type="text" placeholder="" />
+              </div>
+            </div>
+
+            <div class="form-block" id="conn2-block">
+              <h3>Connection 2</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="conn2-time">Connection Time</label>
+                  <input id="conn2-time" type="text" placeholder="" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block" id="segment3-block">
+              <h3>Flight Segment 3</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f3-airline">Airline</label>
+                  <input id="f3-airline" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f3-flight-no">Flight No.</label>
+                  <input id="f3-flight-no" type="text" placeholder="" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f3-operated-by">Operated By</label>
+                <input id="f3-operated-by" type="text" placeholder="" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f3-from-airport">From Airport</label>
+                  <input id="f3-from-airport" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f3-to-airport">To Airport</label>
+                  <input id="f3-to-airport" type="text" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f3-from-datetime">From Date & Time</label>
+                  <input id="f3-from-datetime" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f3-to-datetime">To Date & Time</label>
+                  <input id="f3-to-datetime" type="text" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f3-from-terminal">From Terminal</label>
+                  <input id="f3-from-terminal" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f3-to-terminal">To Terminal</label>
+                  <input id="f3-to-terminal" type="text" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f3-duration">Duration</label>
+                <input id="f3-duration" type="text" />
+              </div>
+            </div>
+
+            <div class="form-block" id="conn3-block">
+              <h3>Connection 3</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="conn3-time">Connection Time</label>
+                  <input id="conn3-time" type="text" placeholder="" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block" id="segment4-block">
+              <h3>Flight Segment 4</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f4-airline">Airline</label>
+                  <input id="f4-airline" type="text" placeholder="" />
+                </div>
+                <div class="field">
+                  <label for="f4-flight-no">Flight No.</label>
+                  <input id="f4-flight-no" type="text" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f4-operated-by">Operated By</label>
+                <input id="f4-operated-by" type="text" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f4-from-airport">From Airport</label>
+                  <input id="f4-from-airport" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f4-to-airport">To Airport</label>
+                  <input id="f4-to-airport" type="text" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f4-from-datetime">From Date & Time</label>
+                  <input id="f4-from-datetime" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f4-to-datetime">To Date & Time</label>
+                  <input id="f4-to-datetime" type="text" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f4-from-terminal">From Terminal</label>
+                  <input id="f4-from-terminal" type="text" />
+                </div>
+                <div class="field">
+                  <label for="f4-to-terminal">To Terminal</label>
+                  <input id="f4-to-terminal" type="text" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f4-duration">Duration</label>
+                <input id="f4-duration" type="text" />
+              </div>
+            </div>
+
+            <div class="form-block">
+              <div class="segment-controls">
+                <button type="button" id="add-segment-btn">+ Add Segment</button>
+                <button type="button" id="remove-segment-btn">Remove Segment</button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>Baggage</h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="hand-carry">Hand Carry (Per Passenger)</label>
+                  <textarea id="hand-carry" rows="2" placeholder="7KG - CHGS MAY APPLY IF BAGS EXCEED TTL WGT ALLOWANCE"></textarea>
+                </div>
+                <div class="field">
+                  <label for="baggage-allowance">Baggage Allowance (Per Passenger)</label>
+                  <textarea
+                    id="baggage-allowance"
+                    rows="3"
+                    placeholder="KTM - ZRH: 25kg&#10;ZRH - KTM: 25kg&#10;CHGS MAY APPLY IF BAGS EXCEED TTL WGT ALLOWANCE"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h3>Charges (Per Passenger)</h3>
+              <div class="field">
+                <label for="charges">Charges Description</label>
+                <textarea
+                  id="charges"
+                  rows="3"
+                  placeholder="Exchange : Airlines Exchange Charges + Fare Difference + Agency Charges&#10;Refund : Partially Refundable (Airlines Cancellation Charges + Agency Charges) + NPR 15 Bank Charges&#10;* TERMS AND CONDITIONS APPLY."
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="preview-section">
+          <h2>Ticket Preview</h2>
+          <div id="ticket-preview" class="ticket">
+            <div class="ticket-letterhead">
+              <img src="logo.png" alt="Trip Deurali Letterhead" />
+            </div>
+
+            <div class="ticket-summary-table" style="border: 1px solid #000;">
+              <div class="row header">
+                <div>Passenger Name :</div>
+                <div>eTicket Number</div>
+                <div>Reservation No.</div>
+                <div>Ticket Issued Date</div>
+                <div>Airlines Conf No.</div>
+                <div>Status</div>
+              </div>
+              <div class="row values">
+                <div id="pv-passenger-name"></div>
+                <div id="pv-ticket-number"></div>
+                <div id="pv-reservation-no"></div>
+                <div id="pv-ticket-issued-date"></div>
+                <div id="pv-airlines-conf-no"></div>
+                <div id="pv-status"></div>
+              </div>
+            </div>
+
+            <div class="ticket-tabs" style="border: 1px solid #000; border-radius: 0;">
+              <div id="pv-trip-type">Round Trip</div>
+              <div id="pv-route-out">KTM - ZRH</div>
+              <div id="pv-outbound-date">Fri, Dec 12, 2025</div>
+              <div id="pv-route-in">ZRH - KTM</div>
+              <div id="pv-inbound-date">Tue, Mar 24, 2026</div>
+              <div id="pv-pax">1 ADT</div>
+            </div>
+
+            <div class="segment-title" id="pv-seg1-title">
+              KTM(Kathmandu) - ZRH(Zurich)
+            </div>
+
+            <div class="segment-card" id="segment1-card" style="border: 1px solid #000;">
+              <div class="segment-airline">
+                <div id="pv-f1-airline">Emirates</div>
+                <div id="pv-f1-flight-no">EK-2263</div>
+                <div class="sub">Operated By: <span id="pv-f1-operated-by">Fly Dubai</span></div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f1-from-airport">Tribhuvan Int'l Airport (KTM)</div>
+                <div id="pv-f1-from-datetime">Fri, Dec 12, 2025 09:20 AM</div>
+                <div class="sub" id="pv-f1-from-terminal">Terminal : 1</div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f1-to-airport">Dubai Int'l Airport (DXB)</div>
+                <div id="pv-f1-to-datetime">Fri, Dec 12, 2025 12:45 PM</div>
+                <div class="sub" id="pv-f1-to-terminal">Terminal : 3</div>
+              </div>
+              <div class="segment-duration" id="pv-f1-duration">
+                05 Hr 10 Mins
+              </div>
+            </div>
+
+            <div class="connection-row" id="conn1-row">
+              <span id="pv-conn1-time">
+              Connection Time: 03 Hr 10 Min
+              </span>
+            </div>
+
+            <div class="segment-card" id="segment2-card">
+              <div class="segment-airline">
+                <div id="pv-f2-airline">Emirates</div>
+                <div id="pv-f2-flight-no">EK-85</div>
+                <div class="sub">Operated By: <span id="pv-f2-operated-by">Fly Dubai</span></div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f2-from-airport">Dubai Int'l Airport (DXB)</div>
+                <div id="pv-f2-from-datetime">Fri, Dec 12, 2025 15:55 PM</div>
+                <div class="sub" id="pv-f2-from-terminal">Terminal : 3</div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f2-to-airport">Zurich Airport (ZRH)</div>
+                <div id="pv-f2-to-datetime">Fri, Dec 12, 2025 19:50 PM</div>
+                <div class="sub" id="pv-f2-to-terminal">Terminal : 3</div>
+              </div>
+              <div class="segment-duration" id="pv-f2-duration">
+                06 Hr 55 Mins
+              </div>
+            </div>
+
+            <div class="connection-row" id="conn2-row">
+              <span id="pv-conn2-time">Connection Time: 00 Hr 00 Min</span>
+            </div>
+
+            <div class="segment-card" id="segment3-card">
+              <div class="segment-airline">
+                <div id="pv-f3-airline">Airline</div>
+                <div id="pv-f3-flight-no">CX-640</div>
+                <div class="sub">
+                  Operated By:
+                  <span id="pv-f3-operated-by">Operated By</span>
+                </div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f3-from-airport"></div>
+                <div id="pv-f3-from-datetime"></div>
+                <div class="sub" id="pv-f3-from-terminal"></div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f3-to-airport"></div>
+                <div id="pv-f3-to-datetime"></div>
+                <div class="sub" id="pv-f3-to-terminal"></div>
+              </div>
+              <div class="segment-duration" id="pv-f3-duration"></div>
+            </div>
+
+            <div class="connection-row" id="conn3-row">
+              <span id="pv-conn3-time">Connection Time: 00 Hr 00 Min</span>
+            </div>
+
+            <div class="segment-card" id="segment4-card">
+              <div class="segment-airline">
+                <div id="pv-f4-airline">Airline</div>
+                <div id="pv-f4-flight-no"></div>
+                <div class="sub">
+                  Operated By:
+                  <span id="pv-f4-operated-by"></span>
+                </div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f4-from-airport"></div>
+                <div id="pv-f4-from-datetime"></div>
+                <div class="sub" id="pv-f4-from-terminal"></div>
+              </div>
+              <div class="segment-col">
+                <div id="pv-f4-to-airport"></div>
+                <div id="pv-f4-to-datetime"></div>
+                <div class="sub" id="pv-f4-to-terminal"></div>
+              </div>
+              <div class="segment-duration" id="pv-f4-duration"></div>
+            </div>
+
+            <!-- Letterhead logo below segments -->
+
+            <div class="baggage-row" style="border: 1px solid #000;">
+              <div>
+                <div class="label">Hand Carry (Per Passenger):</div>
+                <div id="pv-hand-carry">
+                  7KG - CHGS MAY APPLY IF BAGS EXCEED TTL WGT ALLOWANCE
+                </div>
+              </div>
+              <div>
+                <div class="label">Baggage Allowance (Per Passenger):</div>
+                <div id="pv-baggage-allowance">
+                  KTM - ZRH : 25kg<br />
+                  ZRH - KTM : 25kg<br />
+                  CHGS MAY APPLY IF BAGS EXCEED TTL WGT ALLOWANCE
+                </div>
+              </div>
+            </div>
+
+            <div class="charges-row" style="border: 1px solid #000;">
+              <div class="label">Charges (Per Passenger):</div>
+              <div id="pv-charges">
+                Exchange : Airlines Exchange Charges + Fare Difference + Agency
+                Charges<br />
+                Refund : Partially Refundable (Airlines Cancellation Charges +
+                Agency Charges) + NPR 15 Bank Charges<br />
+                * TERMS AND CONDITIONS APPLY.
+              </div>
+            </div>
+            <div class="notice-row">
+              <strong>Please Get To The Airport 3 Hour 30 Min Before Your Departure Time.</strong>
+            </div>
+            <div class="notice-details">
+              <h3>Notice:</h3>
+              <ul>
+                <li>
+                  Please make sure that the spelling of the passenger name on the eTicket is exactly as per the travel document.
+                </li>
+                <li>
+                  Passengers are requested to carry the same original document (Passport/Citizenship Card, etc.) that was used while booking the ticket.
+                </li>
+                <li>
+                  Passengers must have valid original travel documents, including passports, eTickets, and visas (if needed), along with other required transit documents. Please contact us, airlines, or the embassy for details before your flight.
+                </li>
+                <li>
+                  We won't be liable for conflicts due to name mistakes, passport, visa, transit, and other supporting document issues.
+                </li>
+                <li>Passengers are required to have more than 6 months of passport validity.</li>
+                <li>
+                  If an infant or a child is accompanied by an adult from a different family, please have the necessary original supporting documents like relationship certificate, consent letter of parents verified by the ward chairman, and the purpose-of-visit justification with supporting documents.
+                </li>
+                <li>
+                  Nepalese passengers traveling on visit/tourist visas to other countries are required to have authentic round-trip tickets.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+

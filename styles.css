@@ -1,0 +1,513 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: #000000;
+  border-width: 2px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 16px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.logo-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  overflow: hidden;
+}
+
+#logo-placeholder {
+  font-weight: 700;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+#logo-preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.company-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.company-name-input {
+  font-size: 20px;
+  font-weight: 700;
+  border: none;
+  outline: none;
+}
+
+.company-details-input {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.logo-upload {
+  font-size: 14px;
+}
+
+.file-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+.file-label input {
+  font-size: 12px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.form-section,
+.preview-section {
+  background: #ffffff;
+  padding: 18px 20px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+}
+
+.form-section h2,
+.preview-section h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.form-block {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.form-block h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.field.half {
+  width: 48%;
+}
+
+.field label {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.field input,
+.field textarea,
+.company-name-input,
+.company-details-input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.primary-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.primary-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.ticket {
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px 14px;
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.ticket-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px dashed #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#ticket-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+#ticket-logo-fallback {
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.ticket-company-text {
+  flex: 1;
+  margin-left: 12px;
+}
+
+#ticket-company-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+#ticket-company-details {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.ticket-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ticket-row.two-cols > div {
+  width: 48%;
+}
+
+.ticket-row .label {
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ticket-row .value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+#pv-passenger-name {
+  font-weight: 700;
+}
+
+.ticket-summary-table {
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.ticket-summary-table .row {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(5, 1fr);
+}
+
+.ticket-summary-table .row.header {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
+.ticket-summary-table .row > div {
+  padding: 4px 6px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.ticket-summary-table .row > div:last-child {
+  border-right: none;
+}
+
+.ticket-summary-table .row.values > div {
+  background: #ffffff;
+}
+
+.ticket-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 8px 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 11px;
+}
+
+.ticket-tabs > div {
+  padding: 4px 6px;
+  text-align: center;
+  border-right: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.ticket-tabs > div:first-child {
+  font-weight: 600;
+  background: #e5e7eb;
+}
+
+.ticket-tabs > div:last-child {
+  border-right: none;
+}
+
+.segment-title {
+  margin: 6px 0;
+  text-align: center;
+  font-weight: 400;
+}
+
+.segment-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 1.6fr 0.9fr;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  padding: 6px 6px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.segment-airline {
+  border-right: 1px solid #e5e7eb;
+  padding-right: 6px;
+}
+
+.segment-airline > div:first-child {
+  font-weight: 600;
+}
+
+.segment-airline .sub {
+  font-size: 10px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.segment-col {
+  border-right: 1px solid #e5e7eb;
+  padding: 0 6px;
+}
+
+.segment-col:last-of-type {
+  border-right: none;
+}
+
+.segment-col .sub {
+  font-size: 10px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.segment-duration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ticket-letterhead {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.ticket-letterhead img {
+  max-width: 100%;
+  height: auto;
+}
+
+.connection-row {
+  text-align: center;
+  font-size: 11px;
+  margin: 6px 0;
+  padding: 4px 0;
+  border-top: 1px dashed #e5e7eb;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.baggage-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 11px;
+}
+
+.baggage-row .label {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.charges-row {
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 11px;
+}
+
+.charges-row .label {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.notice-row {
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 12px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.notice-details {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.notice-details h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.notice-details ul {
+  padding-left: 16px;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  list-style: disc;
+}
+
+.notice-details li {
+  margin-left: 8px;
+}
+
+.segment-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.segment-controls button {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.segment-controls button:hover {
+  background: #e5e7eb;
+}
+
+.ticket-tabs.one-way {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ticket-tabs.one-way #pv-route-in,
+.ticket-tabs.one-way #pv-inbound-date {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    grid-template-columns: 1fr;
+  }
+
+  .field.half {
+    width: 100%;
+  }
+}
+
+
